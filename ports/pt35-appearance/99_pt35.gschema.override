@@ -1,0 +1,21 @@
+[org.gnome.desktop.background]
+picture-uri='file:///usr/share/backgrounds/pt35/dusk.svg'
+picture-uri-dark='file:///usr/share/backgrounds/pt35/dusk.svg'
+picture-options='zoom'
+primary-color='#101e32'
+secondary-color='#101e32'
+color-shading-type='solid'
+
+[org.gnome.desktop.screensaver]
+picture-uri='file:///usr/share/backgrounds/pt35/dusk.svg'
+picture-options='zoom'
+primary-color='#101e32'
+secondary-color='#101e32'
+color-shading-type='solid'
+
+[org.gnome.desktop.interface]
+show-battery-percentage=false
+
+[mobi.phosh.shell]
+favorites=@as []
+app-filter-mode=[]

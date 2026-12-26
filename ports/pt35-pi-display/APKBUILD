@@ -1,0 +1,23 @@
+maintainer="3b1rd <3b1rd@users.noreply.github.com>"
+pkgname=pt35-pi-display
+pkgver=1
+pkgrel=2
+pkgdesc="PocketTerm35 landscape display settings for Phosh on Raspberry Pi 5"
+url="https://nura.eco/"
+arch="noarch"
+license="MIT"
+options="!check"
+source="phoc.ini"
+sha512sums="
+287a319b09cb32fafe43e5e20769c0885ae8ac3e43f1ba19165ff5bb677176e93739dc1e84ba17d94228fb9d091377b0da31081b59a5687cff5da67039689dfd  phoc.ini
+"
+
+package() {
+	mkdir -p "$pkgdir/usr/lib/udev/rules.d"
+	cat > "$pkgdir/usr/lib/udev/rules.d/99-pt35-touch.rules" <<'RULE'
+SUBSYSTEM=="input", KERNEL=="event*", ENV{ID_INPUT_TOUCHSCREEN}=="1", ATTRS{name}=="Goodix Capacitive TouchScreen*", ENV{WL_OUTPUT}="HDMI-A-1"
+RULE
+	mkdir -p "$pkgdir/usr/lib/kernel-cmdline.d"
+	echo 'video=HDMI-A-1:640x480@60' > "$pkgdir/usr/lib/kernel-cmdline.d/60-pt35.conf"
+	install -Dm644 "$srcdir/phoc.ini" "$pkgdir/etc/phosh/phoc.ini"
+}

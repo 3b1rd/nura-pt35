@@ -1,0 +1,37 @@
+maintainer="3b1rd <3b1rd@users.noreply.github.com>"
+pkgname=pt35-lite
+pkgver=1
+pkgrel=6
+pkgdesc="PocketTerm35 low-memory Phosh defaults with GNOME Software"
+url="https://nura.eco/"
+arch="noarch"
+license="MIT"
+options="!check"
+# Satisfy the GNOME provider dependency with an actual Flatpak store.
+depends="gnome-software gnome-software-plugin-flatpak flatpak"
+provides="gnome-app-provider"
+
+source="ram-test"
+sha512sums="
+7ff84c4ff3cd6da0de844d7cc4f0e06f40e0d873f1bd578264f345386e5f0102f287ca93b5f157b4710b8e4e41aa72aedab98d4336fe55083e9cef60a1679117  ram-test
+"
+
+package() {
+	install -Dm755 "$srcdir/ram-test" "$pkgdir/usr/bin/ram-test"
+	local units="$pkgdir/etc/systemd"
+	local schemas="$pkgdir/usr/share/glib-2.0/schemas"
+	mkdir -p "$units/system" "$units/user" "$units/journald.conf.d" "$schemas"
+	ln -s /dev/null "$units/system/ModemManager.service"
+	ln -s /dev/null "$units/user/cellbroadcastd.service"
+
+	cat > "$units/journald.conf.d/60-pt35.conf" <<'CONF'
+[Journal]
+RuntimeMaxUse=16M
+SystemMaxUse=64M
+CONF
+
+	cat > "$schemas/95_pt35.gschema.override" <<'CONF'
+[org.gnome.desktop.interface]
+enable-animations=true
+CONF
+}

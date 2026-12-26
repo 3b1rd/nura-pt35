@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root=$(cd "$(dirname "$0")" && pwd -P)
+case ${1:-help} in
+    help|-h|--help)
+        cat <<'HELP'
+Nura PocketTerm35 R8.0
+  ./nura build [balanced|powersave|performance] [lite|full] [--elutorium]
+  ./nura vm build [lite|full] [--elutorium]
+  ./nura run [--ram 1024] [--cpus 4] [--snapshot] [--offline]
+  ./nura [vm] doctor | logs | deps | init | resume | --dry-run
+  ./nura wallpaper [apply|reset]
+  ./nura flash [--dry-run] IMAGE DEVICE
+  ./nura test [waveshare-35dpi-5b.dtbo]
+Use --stock-panel to keep the original Phosh panel.
+HELP
+        ;;
+    run|wallpaper|flash|test)
+        tool=$1; shift
+        [[ $tool != run ]] || tool=vm
+        if [[ $tool == test ]]; then exec bash "$root/tests/run.sh" "$@"; fi
+        exec bash "$root/tools/$tool.sh" "$@" ;;
+    *) exec bash "$root/tools/build.sh" "$@" ;;
+esac

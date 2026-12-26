@@ -1,0 +1,36 @@
+maintainer="3b1rd <3b1rd@users.noreply.github.com>"
+pkgname=pt35-appearance
+pkgver=1
+pkgrel=8
+pkgdesc="PocketTerm35 shared Phosh and Phrog display defaults"
+url="https://nura.eco/"
+arch="noarch"
+license="MIT AND GPL-3.0-or-later"
+options="!check"
+source="dusk.svg 99_pt35.gschema.override"
+sha512sums="
+b3a7afe8ac544031ca44b7c5cd75391a6efa9a3e195ae056db631df46919051dd8eda1746c5d182d0104c3a1b3765d7e773d4f07da4a588c91d3976046a1a5c1  dusk.svg
+12990fc1e287e5acdeee8f8c2b32a91c8fe4dbd1cfffd663d0ec2c12f76250e912e43e7309c48553bff453347e81eb434770f56e0740c7885445faa4e1064f05  99_pt35.gschema.override
+"
+
+package() {
+    mkdir -p "$pkgdir/usr/lib/environment.d"
+	# Keep existing system and Flatpak search paths after our launcher override.
+	echo 'XDG_DATA_DIRS=/usr/share/pt35/xdg:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}' > "$pkgdir/usr/lib/environment.d/90-pt35.conf"
+	# GNOME Control Center requires malcontent. Mask only the launcher.
+	mkdir -p "$pkgdir/usr/share/pt35/xdg/applications"
+	cat > "$pkgdir/usr/share/pt35/xdg/applications/org.freedesktop.MalcontentControl.desktop" <<'DESKTOP'
+[Desktop Entry]
+Type=Application
+Name=Parental Controls
+Hidden=true
+NoDisplay=true
+DESKTOP
+
+	install -Dm644 "$srcdir/dusk.svg" "$pkgdir/usr/share/backgrounds/pt35/dusk.svg"
+	install -Dm644 "$srcdir/99_pt35.gschema.override" \
+		"$pkgdir/usr/share/glib-2.0/schemas/99_pt35.gschema.override"
+	# Use the same connector, rotation and scale before and after login.
+	mkdir -p "$pkgdir/etc/phrog"
+	ln -s ../phosh/phoc.ini "$pkgdir/etc/phrog/phoc.ini"
+}

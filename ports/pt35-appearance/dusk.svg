@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="960" viewBox="0 0 1280 960">
+  <title>PocketTerm — Dusk</title>
+  <defs>
+    <linearGradient id="sky" x2="0.35" y2="1">
+      <stop stop-color="#0b1326"/><stop offset="0.6" stop-color="#193353"/><stop offset="1" stop-color="#215765"/>
+    </linearGradient>
+    <linearGradient id="horizon" x1="0" y1="0.15" x2="1" y2="0.8">
+      <stop stop-color="#295776"/><stop offset="0.58" stop-color="#407994"/><stop offset="1" stop-color="#45978f"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0.85" y1="0" x2="0.15" y2="1">
+      <stop stop-color="#196477"/><stop offset="1" stop-color="#10233e"/>
+    </linearGradient>
+    <linearGradient id="shore" x1="0.1" y1="0" x2="1" y2="0.65">
+      <stop stop-color="#102037"/><stop offset="1" stop-color="#133d50"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0H1280V960H0Z"/>
+  <g transform="translate(0 110) scale(1 0.9)">
+  <path fill="url(#horizon)" d="M0 510C390 515 477 913 929 624S1360 373 1450 395V980H0Z"/>
+  <path fill="url(#sea)" d="M0 564C388 554 512 934 997 622Q1166 518 1280 524V960H0Z"/>
+  <path fill="url(#shore)" d="M0 655C300 550 492 875 838 762S1166 617 1280 650V960H0Z"/>
+  <path fill="#0c1a30" d="M0 835C316 601 624 923 1030 795Q1175 747 1280 788V960H0Z"/>
+  </g>
+</svg>

@@ -1,0 +1,17 @@
+maintainer="3b1rd <3b1rd@users.noreply.github.com>"
+pkgname=pt35-vm-display
+pkgver=1
+pkgrel=4
+pkgdesc="PocketTerm35 landscape display settings for Phosh on VirtIO"
+url="https://nura.eco/"
+arch="noarch"
+license="MIT"
+options="!check"
+source="phoc.ini"
+sha512sums="
+ee0b4235b2a3e2340d4758ac445d28e0272b623d69f3e81ad330b00f85e4ee5a60264b6e7282e6ccbe13257daedf3eabea8aac4ff288231bfe6d12ec9e944de2  phoc.ini
+"
+
+package() {
+	install -Dm644 "$srcdir/phoc.ini" "$pkgdir/etc/phosh/phoc.ini"
+}

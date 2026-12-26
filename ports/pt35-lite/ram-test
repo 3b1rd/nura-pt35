@@ -1,0 +1,36 @@
+#!/bin/sh
+# Run in the guest or Pi graphical session. Output CSV on stdout. No sudo required.
+set -eu
+export LC_ALL=C
+[ "$#" -le 1 ] || exit 2
+n=${1-30}
+case $n in ''|*[!0-9]*|0*|??????*) echo 'Usage: sh ram-test [seconds]' >&2; exit 2;; esac
+[ "$n" -le 86400 ] || { echo 'Maximum duration is 86400 seconds' >&2; exit 2; }
+echo 'sample,total_MiB,used_MiB,available_MiB,swap_used_MiB,zram_physical_MiB,phoc_pss_MiB,phosh_pss_MiB,kgx_pss_MiB,editor_pss_MiB,oom_kill'
+i=0
+while [ "$i" -lt "$n" ]; do
+    i=$((i+1))
+    z=0
+    for f in /sys/block/zram*/mm_stat; do
+        [ -r "$f" ] || continue
+        read -r _ _ physical _ 2>/dev/null < "$f" || continue
+        z=$((z+physical))
+    done
+    {
+        cat /proc/meminfo /proc/vmstat
+        for d in /proc/[0-9]*; do
+            read -r name 2>/dev/null < "$d/comm" || continue
+            case "$name" in
+                phoc|phosh|kgx|gnome-text-edit*)
+                    awk -v p="$name" '$1=="Pss:"{print substr(p,1,15),$2}' "$d/smaps_rollup" 2>/dev/null || :
+                    ;;
+            esac
+        done
+    } | awk -v i="$i" -v z="$z" '
+    function pss(key){return key in m ? sprintf("%.1f",m[key]/1024) : "NA"}
+    {m[$1]+=$2}
+    END {
+        printf "%d,%.1f,%.1f,%.1f,%.1f,%.1f,%s,%s,%s,%s,%d\n",i,m["MemTotal:"]/1024,(m["MemTotal:"]-m["MemAvailable:"])/1024,m["MemAvailable:"]/1024,(m["SwapTotal:"]-m["SwapFree:"])/1024,z/1048576,pss("phoc"),pss("phosh"),pss("kgx"),pss("gnome-text-edit"),m["oom_kill"]
+    }'
+    if [ "$i" -lt "$n" ]; then sleep 1; fi
+done
